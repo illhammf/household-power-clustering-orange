@@ -83,3 +83,13 @@ docs/DAFTAR_SCREENSHOT.md      (peta 29 widget -> file screenshot)
 - Silhouette semua k (2-8) lemah (0,206-0,255). Jangan menulis "cluster terpisah dengan baik".
 - Tabel silang k-Means x Hierarchical **tidak dikerjakan**. Jangan menulis bahwa kedua metode mengelompokkan hari yang sama. Tulis sebagai keterbatasan.
 - Output Select Rows bernama **Matching Data / Unmatched Data** (di Orange pengguna).
+
+## Gaya penjelasan (agar mudah dipahami)
+
+- Pembaca: mahasiswa Teknik Informatika yang baru belajar clustering. Mulai dari konsep dasar, naik bertahap.
+- Kalimat pendek, satu ide per kalimat. Paragraf maksimal 5 kalimat.
+- Istilah teknis Inggris (silhouette, noise, core point, dst.) dijelaskan dengan bahasa Indonesia sederhana saat pertama muncul.
+- Urutan tiap penjelasan: apa itu -> bagaimana cara kerjanya -> mengapa dipakai di proyek ini -> apa yang terlihat di hasil.
+- Boleh memberi satu analogi sehari-hari per widget (diberi label "Analogi", tanpa angka). Analogi harus benar secara teknis.
+- Kemudahan tidak boleh mengubah fakta: jangan menyederhanakan sampai keliru, jangan membulatkan angka.
+- Parameter ditulis dalam tabel kecil. Bagian alasan dan interpretasi tetap `<!-- TULIS SENDIRI -->`.
