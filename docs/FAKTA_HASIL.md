@@ -9,6 +9,7 @@ Satuan: kolom hasil Preprocess berupa **z-score (σ)**, bukan satuan asli.
 
 | Fakta | Nilai | Sumber |
 |---|---|---|
+| Periode data | 2006-2010 (Desember 2006 sampai November 2010) | BAB I laporan kelompok (`docs/laporan/`) |
 | Baris data mentah (per menit) | 2.075.259 | Terminal |
 | Baris mentah yang memuat nilai hilang | 25.979 | Terminal |
 | Hari setelah agregasi harian | 1.442 hari x 15 kolom | Terminal; PDF hlm. 2 (File: 1442 instances, 15 features) |
@@ -32,6 +33,7 @@ Global_intensity max 5,452092; Sub_metering_2 max 4,888140; Sub_metering_3 max 3
 | Pengaturan | k = 2-8 diuji; Normalize columns OFF; KMeans++; re-runs 10; max iterations 500 | PDF hlm. 5 |
 | Silhouette per k (2 sampai 8) | 0,255; 0,207; 0,208; 0,219; 0,228; 0,206; 0,211 | PDF hlm. 5 |
 | k terpilih | 2 (silhouette tertinggi, 0,255) | PDF hlm. 5 |
+| Data Table k-Means | 1418 instances (no missing data) | PDF hlm. 6; screenshot `10_Data-Table-k-Means.png` |
 | Ukuran cluster | C1 = 603 hari (42,52%) = **konsumsi tinggi**; C2 = 815 hari (57,48%) = **konsumsi rendah** | PDF hlm. 9-10 |
 | Rata-rata Global_active_power (z) | C1 sekitar +0,8535; C2 sekitar -0,6315 | PDF hlm. 6 (Box Plot) |
 | Silhouette per cluster | C1 = 0,140 (ada batang negatif); C2 = 0,340 | Screenshot Silhouette Plot k-Means (label kecil di PDF hlm. 7-8; pastikan terbaca) |
