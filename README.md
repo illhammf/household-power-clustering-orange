@@ -40,10 +40,9 @@ Repo ini berisi dokumentasi tugas kelompok mata kuliah Data Mining. Kami mengelo
 | Item | Isi |
 |---|---|
 | Mata kuliah | Data Mining (CR001) |
-| Dosen pengampu | Dr. Rahmat Budiarsa, S.Kom. (sesuai sampul laporan) |
+| Dosen pengampu | Dr. Rahmat Budiarsa, S.Kom. |
 | Program studi / universitas | Teknik Informatika, Fakultas Ilmu Komputer, Universitas Esa Unggul |
-| Kelompok | Kelompok 1 (sesuai nama file laporan) |
-| Anggota kelompok | [ISI OLEH PENGGUNA] |
+| Kelompok | Kelompok 1 |
 
 ---
 
