@@ -235,8 +235,8 @@ Catatan teknis:
 README.md                      panduan ini
 CLAUDE.md                      aturan kerja Claude Code di repo ini
 data/raw/                      data mentah .txt (diabaikan git)
-data/processed/                household_power_daily.csv dan .tab hasil widget Save Data
-scripts/convert_household.py   TXT per menit -> CSV harian
+data/processed/                household_power_daily.csv dan .tab hasil widget Save Data (+ README.md)
+scripts/convert_household.py   TXT per menit -> CSV harian (+ scripts/README.md)
 workflow/*.ows                 workflow Orange
 docs/laporan/                  PDF laporan kelompok
 docs/img/                      screenshot per widget
@@ -244,6 +244,11 @@ docs/widgets/                  dokumentasi per widget (belum dibuat)
 docs/FAKTA_HASIL.md            sumber tunggal angka terverifikasi
 docs/DAFTAR_SCREENSHOT.md      peta widget -> screenshot beserta statusnya
 ```
+
+Penjelasan rinci tiap folder:
+
+- [`data/processed/README.md`](data/processed/README.md): beda file `.csv` dan `.tab`, isi setiap kolom, dan file mana yang dibuka di Orange.
+- [`scripts/README.md`](scripts/README.md): cara kerja `convert_household.py` langkah demi langkah.
 
 ---
 
@@ -715,9 +720,9 @@ Setiap widget dijelaskan dengan urutan: **apa itu, bagaimana kerjanya, mengapa d
 
 | Fitur | Rata-rata pada noise | Sumber |
 |---|---|---|
-| Global_reactive_power | 0,89953 | gambar 27 |
-| Global_active_power | 1,608071 | gambar 27 |
-| Voltage | -0,511398 | gambar 27 |
+| Global_reactive_power | 0,89953 | FAKTA; gambar 27 |
+| Global_active_power | 1,608071 | FAKTA; gambar 27 |
+| Voltage | -0,511398 | FAKTA; gambar 27 |
 | Sub_metering_1_mean | 1,620430 | FAKTA; gambar 27 |
 | Global_intensity | 1,647108 | FAKTA; gambar 27 |
 | Sub_metering_2_mean | 1,341772 | FAKTA; gambar 27 |

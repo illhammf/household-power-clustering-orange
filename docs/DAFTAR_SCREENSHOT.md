@@ -5,6 +5,10 @@ Nama file tidak diganti; daftar ini menyesuaikan diri dengan file yang ada.
 Kolom "Harus terlihat" adalah syarat sebelum screenshot dipakai di README. Judul jendela Orange harus ikut tertangkap.
 Status diperiksa dengan membuka setiap gambar (pemeriksaan visual, 15 Desember 2026).
 
+**Pemeriksaan ulang 01, 06, 26, 28 (15 Desember 2026, sesi berikutnya):** keempat file **belum diganti**.
+Waktu modifikasi dan ukuran file sama dengan pemeriksaan pertama, dan `01_file.png` masih ber-checksum sama dengan `00_workflow.png`.
+Status keempatnya tetap "ambil ulang". Simpan gambar pengganti dengan **nama file yang sama**, lalu minta pemeriksaan ulang.
+
 | NN | Widget (nama persis di canvas) | File nyata di `docs/img/` | Harus terlihat | Hasil pemeriksaan | Status |
 |---|---|---|---|---|---|
 | 00 | (seluruh canvas workflow) | `00_workflow.png` | judul file .ows; semua sambungan | Judul `ANALISIS_POLA_KONSUMSI_ENERGI_LISTRIK_RUMAH_TANGGA.ows - Orange` dan 29 widget terlihat | siap |

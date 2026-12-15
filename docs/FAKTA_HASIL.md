@@ -55,13 +55,16 @@ Global_intensity max 5,452092; Sub_metering_2 max 4,888140; Sub_metering_3 max 3
 |---|---|---|
 | Hasil utama | 1 cluster (C1) = 1.319 hari (93,02%); noise = 99 hari (6,98%) | PDF hlm. 18-19 (Data Table, Distributions, footer Select Rows `1319 \| 99 \| 1418`) |
 | Noise per bulan (Jan-Des) | 15, 11, 14, 5, 10, 9, 5, 4, 1, 5, 7, 13 (jumlah 99) | PDF hlm. 21 |
-| Rata-rata fitur pada noise (z) | Sub_metering_1 1,620430; Global_intensity 1,647108; Sub_metering_2 1,341772; Sub_metering_3 0,563730; Month 5,68 | PDF hlm. 20 |
+| Rata-rata fitur pada noise (z) | Sub_metering_1 1,620430; Global_intensity 1,647108; Sub_metering_2 1,341772; Sub_metering_3 0,563730; Month 5,68 | PDF hlm. 20; gambar 27 (`docs/img/27_Column-Statistics-DBSCAN-Noise.png`) |
+| Rata-rata GAP, reactive, Voltage pada noise (z) | Global_active_power 1,608071; Global_reactive_power 0,89953; Voltage -0,511398 | gambar 27 (`docs/img/27_Column-Statistics-DBSCAN-Noise.png`; judul jendela terbaca, footer 99) |
+| Voltage minimum pada noise (z) | -4,800452 (sama dengan minimum Voltage seluruh data) | gambar 27; gambar 08 |
 | Nilai ekstrem global | Global_active_power max (5,337602, hari 2006-12-23) berada di noise | PDF hlm. 5 dan 18 |
 | Sensitivitas eps | eps 1,576 memberi 1.315 + 103 noise (selisih 4 hari) | Pengamatan sesi; screenshot lama (bukan PDF final) |
 | Uji eps lain (sensitivitas) | eps 1,0: 2 cluster (947 dan 29), noise 442; eps 2,0: 1.392 + 26 noise; eps 2,5: 1.412 + 6 noise | Catatan sesi; **screenshot tidak ada di PDF final** |
 
-Rata-rata Global_active_power, Global_reactive_power, dan Voltage pada 99 noise: **[BELUM ADA DATA - perlu screenshot Column Statistics DBSCAN Noise bagian atas]**.
-Catatan sesi (belum terverifikasi): rata-rata GAP sekitar 1,61; reactive sekitar 0,90; Voltage sekitar -0,51; terdapat 17 hari bertegangan sangat rendah (Voltage <= -2,29 sigma; Mei-Juli 2007 dan dua hari lain).
+Catatan sesi sebelumnya (rata-rata GAP sekitar 1,61; reactive sekitar 0,90; Voltage sekitar -0,51) **sudah terverifikasi** oleh gambar 27 dan diganti dengan angka persis di tabel di atas.
+Catatan sesi yang **masih belum terverifikasi**: terdapat 17 hari bertegangan sangat rendah (Voltage <= -2,29 sigma; Mei-Juli 2007 dan dua hari lain).
+Gambar 26 hanya menampilkan 36 baris pertama noise, jadi jumlah 17 hari itu belum bisa dibuktikan dari screenshot. Jangan dipakai sebelum ada bukti.
 
 ## 5. Temuan interpretatif (status: interpretasi, bukan fakta mutlak)
 
