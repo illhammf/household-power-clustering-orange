@@ -1,1 +1,37 @@
+# ============================================================
+# .gitignore - household-power-clustering-orange
+# ============================================================
+
+# --- Data mentah (126 MB; batas GitHub 100 MB per file) ---
+# Taruh household_power_consumption.txt di data/raw/ dan JANGAN di-commit.
+data/raw/
 household_power_consumption.txt
+
+# CSV per-menit hasil convert_household.py (ukurannya sangat besar)
+*minute*.csv
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Orange (cadangan / sementara) ---
+*.ows.bak
+*.ows~
+
+# --- Dokumen Office (file sementara saat dokumen terbuka) ---
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# --- Sistem operasi ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editor ---
+.vscode/
+
+# --- Claude Code: pengaturan lokal milik masing-masing orang ---
+.claude/settings.local.json
