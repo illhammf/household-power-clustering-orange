@@ -12,7 +12,9 @@ Repo ini berisi dokumentasi tugas kelompok mata kuliah Data Mining. Kami mengelo
 | Hasil k-Means | 2 kelompok: Konsumsi Tinggi 603 hari dan Konsumsi Rendah 815 hari. Silhouette 0,255. |
 | Hasil Hierarchical | 2 kelompok: Konsumsi Tinggi 683 hari dan Konsumsi Rendah 735 hari. |
 | Hasil DBSCAN | 1 kelompok berisi 1.319 hari, ditambah 99 hari *noise* (hari tidak biasa). |
-| Kesimpulan utama | Pemakaian listrik paling mudah diringkas menjadi dua tingkat (tinggi dan rendah), tetapi batas antarkelompok tidak tegas. k-Means memberi skor silhouette tertinggi. DBSCAN berguna untuk menandai hari tidak biasa. |
+| Kesimpulan utama | Pemakaian listrik paling mudah diringkas menjadi dua tingkat (tinggi dan rendah), tetapi batas antarkelompok tidak tegas. k-Means dengan k = 2 relatif terbaik di antara k = 2 sampai 8, tetapi silhouette-nya lemah. DBSCAN berguna untuk menandai hari tidak biasa. |
+
+<!-- DRAF AI: TULIS ULANG SENDIRI (baris "Kesimpulan utama" pada tabel di atas ditulis AI) -->
 
 ## Daftar isi
 
@@ -610,7 +612,7 @@ Widget DBSCAN menambah dua kolom meta: `Cluster` dan `DBSCAN Core` ([gambar 23](
 | C1 | 0 | *Border point* (pinggir, ikut masuk cluster) | 2006-12-19 |
 | `?` | 0 | *Noise* (tidak masuk cluster) | 2006-12-17 |
 
-Jumlah core point dan border point: [BELUM ADA DATA].
+Jumlah core point dan border point tidak dihitung dalam proyek ini (lihat [bagian 14](#14-keterbatasan)).
 
 Tanda `?` adalah cara Orange menampilkan nilai kosong. Kode widget DBSCAN memberi nilai kosong pada kolom Cluster untuk setiap hari noise. Data sebelum DBSCAN tidak punya nilai kosong ([gambar 04](docs/img/04_Data-Table-Bersih.png)). Jadi keterangan "1.4 % missing data" di [gambar 23](docs/img/23_Data-Table-DBSCAN.png) berasal dari kolom Cluster hari noise, bukan dari data pengukuran.
 
@@ -882,7 +884,7 @@ Alamat file gambar ditulis di bawah setiap gambar. Dokumentasi yang lebih rinci 
   3. Kotak kecil (tooltip) muncul saat batang disorot, misalnya `C1:603` dan `42.52 %`.
   4. Di tooltip, kolom *in group* = persentase di dalam batang itu, dan kolom *overall* = persentase dari seluruh 1.418 hari.
 - **Yang terlihat:** C1 = 603 hari (42,52%) dan C2 = 815 hari (57,48%).
-- Screenshot sebaran per bulan (Variable = Month, Split by = Cluster) belum ada di `docs/img/` [BELUM ADA DATA].
+- Sebaran cluster per bulan (Variable = Month, Split by = Cluster) tidak dihitung dalam proyek ini (lihat [bagian 14](#14-keterbatasan)).
 
 ### 11.3 Cabang Hierarchical Clustering
 
@@ -1017,7 +1019,9 @@ Alamat file gambar ditulis di bawah setiap gambar. Dokumentasi yang lebih rinci 
   5. Footer: masuk 1418, keluar 1418. Semua hari diberi label, baik cluster maupun noise.
 - **Penting: grafik ini memakai sampel acak.** Bila data lebih dari 1000 baris, Orange menggambar grafik dari 1000 baris yang diambil secara acak (dicek pada kode widget DBSCAN Orange). Itu sebabnya sumbu datar berhenti di 1000. Bentuk kurva dan angka di dekat garis juga bisa sedikit berubah setiap kali grafik dihitung ulang. **Hasil clustering tetap dihitung dari semua 1.418 hari.** Karena itu, angka pada grafik tidak dikutip sebagai hasil.
 - **Penting: eps harus diketik ulang** setiap kali workflow dibuka (lihat [bagian 7](#7-cara-menjalankan)). Hasil 1.319 hari dan 99 noise diverifikasi lewat footer widget 25.
-- **Alasan kelompok memilih 14 dan 1,58:** [ISI OLEH PENGGUNA]. Catatan: 14 sama dengan 2 x 7 fitur. Bila kelompok memakai aturan praktis "Core point neighbors = 2 x jumlah fitur", sebutkan di sini beserta sitasinya [PERLU SITASI - tanyakan pengguna].
+
+<!-- TULIS SENDIRI: Mengapa kelompok memilih Core point neighbors = 14 dan Neighborhood distance (eps) = 1,58? Ceritakan proses pemilihannya dengan kalimat sendiri. -->
+
 - **Artinya:** pada pengaturan ini DBSCAN hanya menemukan satu daerah padat, dan sisanya menjadi noise (lihat widget 24 dan 25).
 
 #### 23 - Data Table DBSCAN
@@ -1160,13 +1164,15 @@ Sensitivitas eps: eps 1,576 memberi 1.315 hari dalam cluster dan 103 noise (seli
 
 Interpretasi kelompok (dari `FAKTA_HASIL.md` bagian 5; **bukan fakta mutlak**):
 
-- Kelompok konsumsi tinggi (k-Means dan Ward) tampak dominan pada Desember sampai Maret. Kelompok rendah dominan pada Mei sampai September. Interpretasi ini berasal dari grafik per bulan yang screenshot-nya belum ada di `docs/img/`. Hitungan per bulan untuk k-Means dan Ward: [BELUM ADA DATA].
+- Kelompok konsumsi tinggi (k-Means dan Ward) tampak dominan pada Desember sampai Maret. Kelompok rendah dominan pada Mei sampai September. Interpretasi ini berasal dari grafik per bulan yang dilihat saat analisis. Sebaran cluster per bulan tidak dihitung dalam proyek ini, jadi interpretasi ini tidak didukung hitungan maupun screenshot (lihat [bagian 14](#14-keterbatasan)).
 - Ketiga metode mengarah ke pola musiman yang kontinu, bukan cluster yang terpisah tegas.
 - DBSCAN pada pengaturan ini berfungsi sebagai pendeteksi hari anomali (kepadatan rendah), bukan pembentuk beberapa cluster.
 
 ---
 
 ## 13. Kesimpulan
+
+<!-- DRAF AI: TULIS ULANG SENDIRI -->
 
 Kesimpulan ini disusun dari hasil di `docs/FAKTA_HASIL.md` dan screenshot. Setiap poin menjawab satu rumusan masalah (bagian 2.4).
 
@@ -1184,11 +1190,11 @@ Ketiga metode dijalankan di Orange pada data yang sama:
 
 - k-Means dan Hierarchical sama-sama menghasilkan satu kelompok **Konsumsi Tinggi** dan satu kelompok **Konsumsi Rendah**.
 - Pada kelompok tinggi, rata-rata Global_active_power berada di atas rata-rata keseluruhan (k-Means 0,853505; Hierarchical 0,689394). Pada kelompok rendah, rata-ratanya di bawah (k-Means -0,631489; Hierarchical -0,640621).
-- Ciri ini baru dilihat dari Global_active_power. Profil fitur lain per cluster: [BELUM ADA DATA].
+- Ciri ini hanya dilihat dari Global_active_power. Box Plot untuk fitur lain tidak dikerjakan dalam proyek ini ([bagian 14](#14-keterbatasan)).
 - DBSCAN menganggap sebagian besar hari (1.319 hari, 93,02%) sebagai satu kelompok padat, dan 99 hari (6,98%) sebagai noise.
 - Hari noise rata-rata berada di atas rata-rata pada beberapa fitur konsumsi (Global_active_power 1,608071; Global_intensity 1,647108; Sub_metering_1_mean 1,620430). Namun rata-rata Voltage-nya di bawah rata-rata (-0,511398), dan noise juga memuat hari dengan tegangan terendah (-4,800452). Jadi noise adalah **hari tidak biasa**, tidak selalu hari boros.
 - Noise paling banyak muncul pada Januari (15 hari), Maret (14 hari), dan Desember (13 hari), dan paling sedikit pada September (1 hari).
-- **Interpretasi:** kelompok konsumsi tinggi dominan pada Desember sampai Maret, dan kelompok rendah pada Mei sampai September. Pola konsumsi rumah ini tampak mengikuti musim.
+- **Interpretasi:** kelompok konsumsi tinggi dominan pada Desember sampai Maret, dan kelompok rendah pada Mei sampai September. Pola konsumsi rumah ini tampak mengikuti musim. Interpretasi ini berasal dari grafik per bulan yang dilihat saat analisis; sebaran cluster per bulan tidak dihitung dalam proyek ini ([bagian 14](#14-keterbatasan)).
 
 **4. Perbandingan (rumusan masalah 4).**
 
@@ -1198,13 +1204,15 @@ Ketiga metode dijalankan di Orange pada data yang sama:
 - **Noise:** hanya DBSCAN yang memisahkan hari tidak biasa.
 - **Kesamaan hasil:** k-Means dan Hierarchical sama-sama membentuk kelompok tinggi dan rendah dengan ukuran yang berdekatan. Apakah hari-hari yang sama masuk ke kelompok yang sama **belum diuji**, karena tabel silang tidak dikerjakan.
 
-**5. Metode yang paling cocok (rumusan masalah 5).**
+**5. Metode yang relatif terbaik (rumusan masalah 5).**
 
-- Untuk **membagi hari menjadi kelompok konsumsi**, k-Means (k = 2) paling sesuai pada data ini. Skor silhouette-nya paling tinggi di antara ketiga metode, dan dua kelompoknya mudah dibaca sebagai "tinggi" dan "rendah".
+- Untuk **membagi hari menjadi kelompok konsumsi**, k-Means dengan k = 2 relatif terbaik di antara k = 2 sampai 8, tetapi silhouette-nya lemah (0,255). Skor ini juga lebih tinggi daripada Hierarchical (sekitar 0,195, hitungan manual). Dua kelompoknya mudah dibaca sebagai "tinggi" dan "rendah".
 - **Hierarchical (Ward)** memberi pembagian dua tingkat yang serupa, ditambah gambaran bertingkat lewat dendrogram. Namun skor silhouette-nya lebih rendah.
-- **DBSCAN** kurang cocok untuk membentuk kelompok pada data ini, karena hanya menemukan satu cluster. Kegunaannya adalah **menandai hari tidak biasa** (99 hari noise).
+- **DBSCAN**, dengan eps 1,58 dan Core point neighbors 14, hanya menemukan satu cluster pada data ini. Karena itu DBSCAN tidak dipakai untuk membagi hari menjadi kelompok konsumsi. Kegunaannya di proyek ini adalah **menandai hari tidak biasa** (99 hari noise).
 
-**Pesan utama.** Pemakaian listrik rumah ini lebih tepat dipahami sebagai **gradasi dari hari hemat ke hari boros** yang tampak mengikuti musim, bukan sebagai kelompok-kelompok yang terpisah tegas. Pembagian menjadi dua kelompok tetap berguna untuk meringkas pola, asalkan dibaca bersama keterbatasannya ([bagian 14](#14-keterbatasan)).
+**Pesan utama (Interpretasi).** Pemakaian listrik rumah ini lebih tepat dipahami sebagai **gradasi dari hari hemat ke hari boros** yang tampak mengikuti musim, bukan sebagai kelompok-kelompok yang terpisah tegas. Pembagian menjadi dua kelompok tetap berguna untuk meringkas pola, asalkan dibaca bersama keterbatasannya ([bagian 14](#14-keterbatasan)).
+
+<!-- /DRAF AI: TULIS ULANG SENDIRI -->
 
 ---
 
@@ -1214,16 +1222,17 @@ Ketiga metode dijalankan di Orange pada data yang sama:
 2. **DBSCAN hanya satu cluster.** Hasilnya peka terhadap eps, dan batas kepadatan tidak tajam.
 3. **eps tidak tersimpan permanen.** Widget DBSCAN mengisi ulang eps setiap kali menerima data. Hasil 1.319 dan 99 hanya terulang bila 1,58 diketik ulang ([bagian 7](#7-cara-menjalankan)).
 4. **Tabel silang tidak dikerjakan.** Kesesuaian pengelompokan per hari antara k-Means dan Hierarchical tidak diuji. Karena itu belum bisa dinyatakan bahwa kedua metode mengelompokkan hari yang sama.
-5. **Ciri cluster baru dilihat dari satu fitur.** Box Plot hanya tersedia untuk Global_active_power. Profil fitur lain per cluster: [BELUM ADA DATA].
-6. **Pola musiman belum dihitung.** Interpretasi musiman berasal dari grafik per bulan yang screenshot dan hitungannya belum terdokumentasi [BELUM ADA DATA].
-7. **24 hari dibuang** (`Minutes_valid` < 1296). Tidak ada imputasi.
-8. **Satu rumah tangga.** Hasil tidak bisa digeneralisasi ke rumah lain.
-9. **Penyebab noise tidak terbukti.** Data tidak memuat keterangan aktivitas penghuni atau kejadian listrik.
-10. **Fitur mungkin saling berkaitan (Dugaan).** Daya aktif dan arus cenderung naik-turun bersama, sehingga aspek "besar pemakaian" bisa berbobot ganda. Korelasi belum dihitung.
-11. **Uji-t/p-value Box Plot melingkar**, sehingga tidak dipakai sebagai bukti signifikansi.
-12. **Kolom meta `Silhouette` k-Means** bukan skor silhouette sebenarnya dan tidak dilaporkan.
-13. **Arti dan satuan variabel** belum diverifikasi di halaman UCI dari dalam repo ini.
-14. **Ambang interpretasi silhouette** belum punya sitasi di Daftar Pustaka laporan.
+5. **Box Plot fitur lain tidak dihitung dalam proyek ini.** Box Plot per cluster hanya dibuat untuk Global_active_power. Ciri cluster pada enam fitur lainnya tidak dibandingkan.
+6. **Sebaran cluster per bulan tidak dihitung dalam proyek ini.** Grafik per bulan per cluster (k-Means dan Ward) tidak dibuat sebagai hasil terdokumentasi. Interpretasi musiman di bagian 12 dan 13 tidak didukung hitungan maupun screenshot.
+7. **Jumlah core point dan border point DBSCAN tidak dihitung dalam proyek ini.** Yang dilaporkan hanya jumlah anggota cluster (1.319) dan noise (99).
+8. **24 hari dibuang** (`Minutes_valid` < 1296). Tidak ada imputasi.
+9. **Satu rumah tangga.** Hasil tidak bisa digeneralisasi ke rumah lain.
+10. **Penyebab noise tidak terbukti.** Data tidak memuat keterangan aktivitas penghuni atau kejadian listrik.
+11. **Fitur mungkin saling berkaitan (Dugaan).** Daya aktif dan arus cenderung naik-turun bersama, sehingga aspek "besar pemakaian" bisa berbobot ganda. Korelasi belum dihitung.
+12. **Uji-t/p-value Box Plot melingkar**, sehingga tidak dipakai sebagai bukti signifikansi.
+13. **Kolom meta `Silhouette` k-Means** bukan skor silhouette sebenarnya dan tidak dilaporkan.
+14. **Arti dan satuan variabel** belum diverifikasi di halaman UCI dari dalam repo ini.
+15. **Ambang interpretasi silhouette** belum punya sitasi di Daftar Pustaka laporan [PERLU SITASI - tanyakan pengguna].
 
 ---
 
