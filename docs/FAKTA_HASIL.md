@@ -35,7 +35,7 @@ Global_intensity max 5,452092; Sub_metering_2 max 4,888140; Sub_metering_3 max 3
 | k terpilih | 2 (silhouette tertinggi, 0,255) | PDF hlm. 5 |
 | Data Table k-Means | 1418 instances (no missing data) | PDF hlm. 6; screenshot `10_Data-Table-k-Means.png` |
 | Ukuran cluster | C1 = 603 hari (42,52%) = **konsumsi tinggi**; C2 = 815 hari (57,48%) = **konsumsi rendah** | PDF hlm. 9-10 |
-| Rata-rata Global_active_power (z) | C1 sekitar +0,8535; C2 sekitar -0,6315 | PDF hlm. 6 (Box Plot) |
+| Rata-rata Global_active_power (z) | C1 0,853505; C2 -0,631489 | PDF hlm. 6 (Box Plot); gambar 11 (`docs/img/11_Box-Plot-k-Means.png`) |
 | Silhouette per cluster | C1 = 0,140 (ada batang negatif); C2 = 0,340 | Screenshot Silhouette Plot k-Means (label kecil di PDF hlm. 7-8; pastikan terbaca) |
 | Silhouette gabungan | 0,255 (= skor panel) | PDF hlm. 5 |
 
@@ -45,7 +45,7 @@ Global_intensity max 5,452092; Sub_metering_2 max 4,888140; Sub_metering_3 max 3
 |---|---|---|
 | Pengaturan | Distances: Rows, Euclidean (tidak dinormalisasi); Linkage Ward; Selection Top N = 2 | PDF hlm. 10-11 |
 | Ukuran cluster | C1 = 735 hari (51,83%) = **konsumsi rendah**; C2 = 683 hari (48,17%) = **konsumsi tinggi** | PDF hlm. 16-17 |
-| Rata-rata Global_active_power (z) | C1 = -0,640621; C2 sekitar +0,69 | PDF hlm. 13 (Box Plot) |
+| Rata-rata Global_active_power (z) | C1 = -0,640621; C2 = 0,689394 | PDF hlm. 13 (Box Plot); gambar 18 (`docs/img/18_Box-Plot-Hierarchical.png`) |
 | Silhouette per cluster | C1 = 0,228; C2 = 0,160 (batang negatif di kedua cluster) | Screenshot Silhouette Plot Hierarchical (label kecil di PDF hlm. 14-15) |
 | Silhouette gabungan | sekitar 0,195 | Hitungan manual (rata-rata berbobot), **bukan** keluaran widget |
 
